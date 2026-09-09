@@ -1,5 +1,5 @@
 from langchain_groq import ChatGroq
-from langchain_core.messages import ToolMessage, AIMessage
+from langchain_core.messages import ToolMessage
 from agent.tools import (get_dataframe_info, run_pandas_query,
                          get_statistics, auto_generate_chart, clean_data)
 from dotenv import load_dotenv
@@ -14,14 +14,14 @@ TOOL_MAP = {t.name: t for t in TOOLS}
 
 def build_agent():
     llm = ChatGroq(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         temperature=0,
         api_key=os.getenv("GROQ_API_KEY")
     ).bind_tools(TOOLS)
 
     # Separate LLM without tools for final answer generation
     plain_llm = ChatGroq(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         temperature=0,
         api_key=os.getenv("GROQ_API_KEY")
     )
